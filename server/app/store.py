@@ -2,14 +2,20 @@
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from sqlalchemy import create_engine, event, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Interview, User
+from app.models import Interview, Report, User
 
 LOCAL_USER_ID = 1
+
+
+class PastSession(NamedTuple):
+    topic: str
+    difficulty: str
+    score: int | None
 
 
 def database_url() -> str:
@@ -67,3 +73,17 @@ def get_interview(
             Interview.id == interview_id, Interview.user_id == user_id
         )
     )
+
+
+def list_past_sessions(session: Session, user_id: int) -> list[PastSession]:
+    """Newest first. The score is the report's `scores["overall"]`, if there is one."""
+    rows = session.execute(
+        select(Interview.topic, Interview.difficulty, Report.scores)
+        .outerjoin(Report)
+        .where(Interview.user_id == user_id)
+        .order_by(Interview.started_at.desc(), Interview.id.desc())
+    )
+    return [
+        PastSession(topic, difficulty, (scores or {}).get("overall"))
+        for topic, difficulty, scores in rows
+    ]

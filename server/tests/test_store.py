@@ -1,5 +1,5 @@
 import inspect
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from alembic import command
@@ -115,3 +115,23 @@ def test_local_user_is_added_once(session):
     store.ensure_local_user(session)
     store.ensure_local_user(session)
     assert session.scalars(select(User.id)).all() == [store.LOCAL_USER_ID]
+
+
+def test_past_sessions_are_newest_first_and_only_your_own(session, users):
+    ann, ben = users
+    today = new_interview(session, ann.id, topic="strings")
+    older = new_interview(session, ann.id, topic="arrays", difficulty="easy")
+    older.started_at -= timedelta(days=1)
+    oldest = new_interview(session, ann.id, topic="binary search")
+    oldest.started_at -= timedelta(days=2)
+    new_interview(session, ben.id, topic="linked lists")
+    for interview, scores in ((today, {"overall": 7}), (older, {"overall": None})):
+        session.add(
+            Report(interview_id=interview.id, scores=scores, content={}, focus_areas=[])
+        )
+    session.commit()
+    assert store.list_past_sessions(session, ann.id) == [
+        ("strings", "medium", 7),
+        ("arrays", "easy", None),
+        ("binary search", "medium", None),
+    ]
