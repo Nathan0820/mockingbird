@@ -16,7 +16,10 @@ make setup   # first time, and after dependencies change
 make dev     # starts the server and the page; Ctrl+C stops both
 ```
 
-Open <http://localhost:5173>. It should say "Signed in as Local user".
+Open <http://localhost:5173>. It should say "Signed in as Local user" and ask for a
+[Claude API key](https://platform.claude.com/keys/api-keys). Enter keys only there,
+never in a file or a chat. The page keeps the key until you close the tab, and the
+server never saves it.
 
 If a port is in use, stop whatever is using 8000 (server) or 5173 (page) and try again.
 
