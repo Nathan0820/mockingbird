@@ -1,0 +1,22 @@
+# Secrets and local data
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Page
+node_modules/
+dist/
+
+# Tools
+.claude/
+.DS_Store
+.idea/
+.vscode/
