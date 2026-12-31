@@ -19,7 +19,7 @@ def test_refuses_to_start_with_dev_login_outside_local(monkeypatch, app_env):
         create_app()
 
 
-def test_dev_login_signs_in_locally(monkeypatch):
+def test_dev_login_signs_in_locally(monkeypatch, database):
     monkeypatch.setenv("APP_ENV", "local")
     monkeypatch.setenv("DEV_LOGIN", "1")
     response = TestClient(create_app()).get("/api/me")
