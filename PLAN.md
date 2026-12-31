@@ -1,4 +1,4 @@
-# Mock Interview: plan
+# Mockingbird: plan
 
 A website that runs a 45-minute SWE intern mock coding interview with an AI
 interviewer, then writes a scored report. For Nathan and a few friends. Each
@@ -175,6 +175,7 @@ changed in one place must be changed in the other.
 
 1. **Will friends set up a Claude Console account with billing?** (now) Ask them
    before sprint 1.
-2. **Name and web address** (before sprint 5). Avoid "Google" in the name.
+2. **Web address** (before sprint 5). The app is called Mockingbird; avoid "Google" in
+   the address.
 3. **Hosting provider** (S5-01). I'll compare current prices then.
 4. **Who is on the approved list** (S4-04).
