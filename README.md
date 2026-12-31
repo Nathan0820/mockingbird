@@ -26,11 +26,23 @@ If a port is in use, stop whatever is using 8000 (server) or 5173 (page) and try
 make check   # linting, tests, and the page build, the same as on GitHub
 ```
 
+## Change the database
+
+`make dev` brings your database up to date each time it starts. After editing
+`server/app/models.py`, create a migration, read it, and commit it:
+
+```bash
+cd server
+uv run alembic upgrade head
+uv run alembic revision --autogenerate -m "what changed"
+```
+
 ## Settings
 
-`make dev` sets both of these for you.
+`make dev` sets the first two for you.
 
 | Variable | Meaning |
 |---|---|
 | `APP_ENV` | `local` on your own computer. Anything else, or unset, counts as live. |
 | `DEV_LOGIN` | `1` signs everyone in as one local user, with no password. The server refuses to start with it unless `APP_ENV` is `local`. |
+| `DATABASE_URL` | Where the data is kept. Defaults to `server/mockingbird.db`, which git ignores. |

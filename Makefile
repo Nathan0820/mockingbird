@@ -9,6 +9,7 @@ dev:
 	@$(MAKE) -j2 server web
 
 server:
+	cd server && uv run alembic upgrade head
 	cd server && APP_ENV=local DEV_LOGIN=1 uv run uvicorn app.main:create_app --factory --reload --reload-dir app --port 8000
 
 web:

@@ -2,6 +2,7 @@ import os
 
 from fastapi import FastAPI
 
+from app import store
 from app.auth import CurrentUser
 
 
@@ -15,6 +16,9 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title="Mockingbird")
     app.state.dev_login = dev_login
+    if dev_login:
+        with store.open_database()() as session:
+            store.ensure_local_user(session)
 
     @app.get("/api/me")
     def me(user: CurrentUser):
